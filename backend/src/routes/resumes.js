@@ -1,27 +1,46 @@
-console.log("RESUMES ROUTE: MODULE STARTED");
+console.log("CHECK 0: MODULE STARTED");
 
 const express = require("express");
 const { z } = require("zod");
 const mongoose = require("mongoose");
 
+console.log("CHECK 1: CORE IMPORTS LOADED");
+
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("../utils/asyncHandler");
+
+console.log("CHECK 2: UTILS LOADED");
+
 const { requireAuth } = require("../middlewares/auth");
 const { validate } = require("../middlewares/validate");
 const { uploadPdf } = require("../middlewares/upload");
 
+console.log("CHECK 3: MIDDLEWARES LOADED");
+
 const Resume = require("../models/Resume");
 const ResumeVersion = require("../models/ResumeVersion");
+const Analysis = require("../models/Analysis");
+
+console.log("CHECK 4: MODELS LOADED");
 
 const { analyzeLimiter } = require("../middlewares/rateLimit");
-const Analysis = require("../models/Analysis");
+
+console.log("CHECK 5: RATE LIMITER LOADED");
+
 const { analyzeResume } = require("../services/geminiService");
 const { diffText, summarize } = require("../services/diffService");
 
+console.log("CHECK 6: GEMINI AND DIFF SERVICES LOADED");
+
 const { extractText } = require("../services/pdfService");
+
+console.log("CHECK 7: PDF SERVICE LOADED");
+
 const {
     parseResume: parseStructured,
 } = require("../services/structuredParser");
+
+console.log("CHECK 8: ALL IMPORTS LOADED");
 
 const router = express.Router();
 router.use(requireAuth);
