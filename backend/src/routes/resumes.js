@@ -1,3 +1,5 @@
+console.log("RESUMES ROUTE: MODULE STARTED");
+
 const express = require("express");
 const { z } = require("zod");
 const mongoose = require("mongoose");
@@ -355,4 +357,10 @@ router.get(
     }),
 );
 
+console.log("RESUMES ROUTE: BEFORE EXPORT");
+console.log("ROUTER TYPE:", typeof router);
+
 module.exports = router;
+
+console.log("RESUMES ROUTE: AFTER EXPORT");
+console.log("EXPORTED TYPE:", typeof module.exports);
