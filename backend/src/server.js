@@ -15,6 +15,33 @@ const insightsRouter = require("./routes/insights");
 const versionsRouter = require("./routes/versions");
 const historyRouter = require("./routes/history");
 
+console.log("=== EXPRESS HANDLER DIAGNOSTICS ===");
+
+const handlers = {
+  cors: cors,
+  cookieParser: cookieParser,
+  morgan: morgan,
+  healthRouter,
+  authRouter,
+  resumeRouter,
+  dashboardRouter,
+  insightsRouter,
+  versionsRouter,
+  historyRouter,
+  notFound,
+  errorHandler,
+};
+
+for (const [name, handler] of Object.entries(handlers)) {
+  console.log(
+    `${name}:`,
+    typeof handler,
+    handler?.constructor?.name
+  );
+}
+
+console.log("===================================");
+
 const app = express();
 
 app.set("trust proxy", 1);
