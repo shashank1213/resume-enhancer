@@ -1,3 +1,4 @@
+const { CanvasFactory } = require("pdf-parse/worker");
 const { PDFParse } = require("pdf-parse");
 const ApiError = require("../utils/ApiError");
 
@@ -5,7 +6,7 @@ async function extractText(buffer) {
   let parser;
 
   try {
-    parser = new PDFParse({ data: buffer });
+    parser = new PDFParse({data: buffer,CanvasFactory,});
     const result = await parser.getText();
 
     const text = (result.text || "").trim();
