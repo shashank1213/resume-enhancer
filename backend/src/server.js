@@ -10,6 +10,10 @@ const { notFound, errorHandler } = require("./middlewares/errorHandler");
 const healthRouter = require("./routes/health");
 const authRouter = require("./routes/auth");
 const resumeRouter = require("./routes/resumes");
+console.log("RESUME ROUTER:", resumeRouter);
+console.log("RESUME ROUTER KEYS:", Object.keys(resumeRouter || {}));
+console.log("RESUME ROUTER DEFAULT:", resumeRouter?.default);
+
 const dashboardRouter = require("./routes/dashboard");
 const insightsRouter = require("./routes/insights");
 const versionsRouter = require("./routes/versions");
